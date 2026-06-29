@@ -1,4 +1,4 @@
-project: /home/tom/github/if-uri/urirun-connector-http-check
+project: ~/github/if-uri/urirun-connector-http-check
 generated_from: code2llm call graph analysis
 stats:
   total_nodes: 5

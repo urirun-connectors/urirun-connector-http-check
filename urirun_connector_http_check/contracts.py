@@ -32,11 +32,11 @@ CONTRACTS: dict[str, Contract] = {
                 },
             },
             {
-                "payload": {"url": "http://10.0.0.99:9999", "timeout": 1.0},
+                "payload": {"url": "http://203.0.113.99:9999", "timeout": 1.0},
                 "result": {
                     "ok": False,
                     "connector": "http-check",
-                    "url": "http://10.0.0.99:9999",
+                    "url": "http://203.0.113.99:9999",
                     "finalUrl": None,
                     "status": None,
                     "expectedStatus": 200,
