@@ -21,8 +21,10 @@ from typing import Any
 
 import urirun
 
+from . import _urirun_compat
+
 CONNECTOR_ID = "http-check"
-conn = urirun.connector(CONNECTOR_ID, scheme="httpcheck")
+conn = _urirun_compat.connector(CONNECTOR_ID, scheme="httpcheck")
 
 
 def check_url(url: str, timeout: float = 10.0, expect_status: int | None = None) -> dict[str, Any]:
@@ -70,16 +72,35 @@ def urirun_bindings() -> dict[str, Any]:
     """Serializable v2 bindings for this connector (entry point: urirun.bindings)."""
     return conn.bindings()
 
+@conn.handler("httpcheck://host/doctor/query/report", isolated=True, meta={"label": "Connector readiness report"})
+def doctor() -> dict[str, Any]:
+    """Return a safe, read-only connector readiness report for CI smoke tests."""
+    return {
+        "ok": True,
+        "connector": CONNECTOR_ID,
+        "version": _connector_version(),
+        "status": "ready",
+    }
+
+
+def _connector_version() -> str:
+    try:
+        from importlib.metadata import version
+
+        return version("urirun-connector-http-check")
+    except Exception:
+        return "0.1.0"
+
 
 def connector_manifest() -> dict[str, Any]:
     """Full manifest: prose (connector.manifest.json) + routes/uriSchemes/
     adapterKinds/examples derived from the handler."""
-    return conn.manifest(urirun.load_manifest(__package__))
+    return conn.manifest(_urirun_compat.load_manifest(__package__))
 
 
 def main(argv: list[str] | None = None) -> int:
     """Console-script entry point: subcommands + dispatch derived from the handler."""
-    return conn.cli(argv, manifest_prose=urirun.load_manifest(__package__))
+    return conn.cli(argv, manifest_prose=_urirun_compat.load_manifest(__package__))
 
 
 if __name__ == "__main__":
