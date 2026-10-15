@@ -3,15 +3,19 @@
   "name": "HTTP Check",
   "status": "available",
   "category": "Operations",
-  "summary": "Check HTTP endpoints through httpcheck:// URI commands and a small Python CLI.",
-  "description": "HTTP Check is a minimal external urirun connector package. It verifies that a URL responds, optionally checks an expected status code, and returns structured JSON for host workflows, smoke tests and daily operations.",
+  "summary": "Check HTTP endpoints, authentication boundaries and bounded website service maps through httpcheck:// URI queries.",
+  "description": "HTTP Check verifies endpoint status and authentication challenges and can derive a same-origin route map containing statuses, links and form actions. Results discard response bodies, authentication realms, query strings and fragments so credentials and one-time tokens do not enter twins, tickets or logs.",
   "useCases": [
     "Check that a website responds with HTTP 200.",
+    "Verify that protected routes return the declared HTTP authentication challenge.",
+    "Build a bounded route map before another connector changes a Plesk vhost.",
     "Use a small external connector package in ifuri flows.",
     "Prove that connect.ifuri.com can install connector packages from GitHub."
   ],
   "flowExample": [
-    "httpcheck://host/http/query/status"
+    "httpcheck://host/http/query/status",
+    "httpcheck://host/http/query/site-map",
+    "httpcheck://host/http/query/auth-boundary"
   ],
   "requires": [
     "python>=3.10"
@@ -35,7 +39,10 @@
     "github": "https://github.com/if-uri"
   },
   "routes": [
-    "httpcheck://host/http/query/status"
+    "httpcheck://host/doctor/query/report",
+    "httpcheck://host/http/query/status",
+    "httpcheck://host/http/query/site-map",
+    "httpcheck://host/http/query/auth-boundary"
   ],
   "uriSchemes": [
     "httpcheck"
