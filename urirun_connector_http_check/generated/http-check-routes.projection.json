@@ -1,0 +1,62 @@
+{
+  "authority": "catalog_only_no_execution_grant",
+  "entries": [
+    {
+      "content_sha256": "sha256:39560880fde27374ea36fa990cd94d01fb95aedb72a50fc957f6d0114973ae51",
+      "effects": [
+        "read"
+      ],
+      "id": "httpcheck://host/doctor/query/report",
+      "scheme": "httpcheck",
+      "source_id": "HTTP_CHECK_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_http_check/connector.manifest.json",
+      "uri": "httpcheck://host/doctor/query/report"
+    },
+    {
+      "content_sha256": "sha256:39560880fde27374ea36fa990cd94d01fb95aedb72a50fc957f6d0114973ae51",
+      "effects": [
+        "read"
+      ],
+      "id": "httpcheck://host/http/query/auth-boundary",
+      "scheme": "httpcheck",
+      "source_id": "HTTP_CHECK_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_http_check/connector.manifest.json",
+      "uri": "httpcheck://host/http/query/auth-boundary"
+    },
+    {
+      "content_sha256": "sha256:39560880fde27374ea36fa990cd94d01fb95aedb72a50fc957f6d0114973ae51",
+      "effects": [
+        "read"
+      ],
+      "id": "httpcheck://host/http/query/site-map",
+      "scheme": "httpcheck",
+      "source_id": "HTTP_CHECK_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_http_check/connector.manifest.json",
+      "uri": "httpcheck://host/http/query/site-map"
+    },
+    {
+      "content_sha256": "sha256:39560880fde27374ea36fa990cd94d01fb95aedb72a50fc957f6d0114973ae51",
+      "effects": [
+        "read"
+      ],
+      "id": "httpcheck://host/http/query/status",
+      "scheme": "httpcheck",
+      "source_id": "HTTP_CHECK_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_http_check/connector.manifest.json",
+      "uri": "httpcheck://host/http/query/status"
+    }
+  ],
+  "entry_count": 4,
+  "generated_by": "wellmanifest-registry/0.1.0",
+  "grants_execution_authority": false,
+  "projection_id": "HTTP_CHECK_ROUTES_V1",
+  "schema": "wellmanifest.registry/projection/v1",
+  "source_dsl": "urirun_connector_http_check/connector.registry.policy",
+  "spec_sha256": "sha256:afbb1fd7b0802d4f3ff27d5aae04264bb628ed62bb1ea1d9cde6abef2381cf6b",
+  "target_schema": "wellmanifest.registry/connectors/v1",
+  "ttl": null
+}
