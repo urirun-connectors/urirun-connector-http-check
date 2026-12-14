@@ -1,0 +1,6 @@
+# wellmanifest.registry/toon@1 projection=HTTP_CHECK_ROUTES_V1 schema=wellmanifest.registry/connectors/v1
+entries[4]{id,uri,source_kind,effects}:
+  httpcheck://host/doctor/query/report,httpcheck://host/doctor/query/report,connector,read
+  httpcheck://host/http/query/auth-boundary,httpcheck://host/http/query/auth-boundary,connector,read
+  httpcheck://host/http/query/site-map,httpcheck://host/http/query/site-map,connector,read
+  httpcheck://host/http/query/status,httpcheck://host/http/query/status,connector,read
